@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Us</title>
+
+<style>
+
+body{
+  font-family:Arial;
+  margin:0;
+  background:#FFF2E5; /* Matches menu/home theme */
+}
+
+/* Navbar */
+nav{
+  background:#FF6F3C;
+  padding:15px;
+  text-align:center;
+}
+
+nav a{
+  color:white;
+  margin:20px;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:bold;
+}
+
+nav a:hover{
+  text-decoration:underline;
+}
+
+/* Page Title */
+h1{
+  text-align:center;
+  margin-top:30px;
+  color:#E65C00;
+}
+
+/* Contact layout */
+.contact-container{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin:40px;
+  flex-wrap:wrap;
+}
+
+/* Contact Info */
+.contact-info{
+  background:white;
+  padding:30px;
+  width:300px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  text-align:left;
+}
+
+.contact-info h2{
+  color:#E65C00;
+}
+
+/* Contact Form */
+.contact-form{
+  background:white;
+  padding:30px;
+  width:350px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.contact-form h2{
+  color:#E65C00;
+}
+
+input, textarea{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:5px;
+  border:1px solid #ccc;
+  font-size:15px;
+}
+
+button{
+  background:#FF6F3C;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  font-size:16px;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+button:hover{
+  background:#E65C00;
+}
+
+#success{
+  color:#E65C00;
+  font-weight:bold;
+  margin-top:15px;
+  text-align:center;
+}
+
+</style>
+
+<script>
+
+function sendMessage(){
+  let name = document.querySelector('input[type="text"]').value;
+  let email = document.querySelector('input[type="email"]').value;
+  let message = document.querySelector('textarea').value;
+
+  if(name === "" || email === "" || message === ""){
+    document.getElementById("success").innerHTML = "❌ Please fill in all fields.";
+  } else {
+    document.getElementById("success").innerHTML = "✅ Thank you " + name + "! Your message has been sent.";
+    
+    // Clear form
+    document.querySelector('input[type="text"]').value = "";
+    document.querySelector('input[type="email"]').value = "";
+    document.querySelector('textarea').value = "";
+  }
+}
+
+</script>
+
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="bill.html">Bill</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+<h1>Contact Us</h1>
+
+<div class="contact-container">
+
+<!-- Contact Details -->
+<div class="contact-info">
+<h2>Golden Spoon Restaurant</h2>
+<p>📍 Address: Hyderabad, India</p>
+<p>📞 Phone: +91 9876543210</p>
+<p>📧 Email: goldenspoon@email.com</p>
+<p>We are happy to hear from you. Feel free to contact us anytime!</p>
+</div>
+
+<!-- Contact Form -->
+<div class="contact-form">
+<h2>Send Message</h2>
+<input type="text" placeholder="Your Name">
+<input type="email" placeholder="Your Email">
+<textarea rows="4" placeholder="Your Message"></textarea>
+<button onclick="sendMessage()">Send Message</button>
+<p id="success"></p>
+</div>
+
+</div>
+
+</body>

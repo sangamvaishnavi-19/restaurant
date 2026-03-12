@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Bill</title>
+
+<style>
+body{
+  font-family:Arial;
+  margin:0;
+  background:#FFF2E5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+nav{
+  position:absolute;
+  top:0;
+  width:100%;
+  background:#FF6F3C;
+  padding:15px;
+  text-align:center;
+  z-index:10;
+}
+
+nav a{
+  color:white;
+  margin:20px;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:bold;
+}
+
+nav a:hover{
+  text-decoration:underline;
+}
+
+.bill-box{
+  background:white;
+  width:350px;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+h1{
+  color:#E65C00;
+}
+
+#items{
+  margin-top:15px;
+  font-size:16px;
+}
+
+#total{
+  margin-top:20px;
+  color:#FF6F3C;
+}
+
+button{
+  background:#FF6F3C;
+  color:white;
+  border:none;
+  padding:10px 20px;
+  margin-top:20px;
+  cursor:pointer;
+  border-radius:5px;
+  font-weight:bold;
+}
+
+button:hover{
+  background:#E65C00;
+}
+
+#orderMessage{
+  margin-top:15px;
+  color:green;
+  font-weight:bold;
+  font-size:16px;
+}
+</style>
+
+<script>
+
+function loadBill(){
+
+let items = localStorage.getItem("items");
+let total = localStorage.getItem("total");
+
+if(items && total){
+document.getElementById("items").innerHTML = items;
+document.getElementById("total").innerHTML = "Total Bill: ₹" + total;
+}
+else{
+document.getElementById("items").innerHTML = "No items ordered yet.";
+document.getElementById("total").innerHTML = "";
+}
+
+}
+
+function placeOrder(){
+
+let total = localStorage.getItem("total");
+
+if(!total){
+document.getElementById("orderMessage").innerHTML =
+"No items added yet.";
+return;
+}
+
+document.getElementById("orderMessage").innerHTML =
+"Your order has been placed! Total Bill: ₹" + total;
+
+localStorage.clear();
+
+}
+
+
+</script>
+
+</head>
+
+<body onload="loadBill()">
+
+<nav>
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="bill.html">Bill</a>
+<a href="Contact.html">Contact</a>
+</nav>
+
+<div class="bill-box">
+
+<h1>Your Order</h1>
+
+<div id="items"></div>
+
+<h2 id="total"></h2>
+
+<button id="orderBtn" onclick="placeOrder()">Place Order</button>
+
+<div id="orderMessage"></div>
+
+</div>
+
+</body>
+</html>
